@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=6f3572be-5d40-4510-a726-1ebebf2a9c56
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2E4034">
+    <link rel="icon" type="image/png" href="assets/LOGO-NIKAHIN-WHITE.png">
+    <title>Nikahin Project — Wedding Photo & Video Documentary</title>
+    
+    <!-- Google Fonts: Montserrat (Regular 400, Italic 400, SemiBold 600, Bold 700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Warna & Font Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FCFBF9',
+                            100: '#F8F5F0',
+                            200: '#EFECE6',
+                            300: '#E2DDD3',
+                        },
+                        earth: {
+                            green: '#2E4034',
+                            sage: '#3A4F41',
+                            lightSage: '#5C7363',
+                            taupe: '#8C7A6B',
+                            sand: '#D4C5B4',
+                            charcoal: '#1E2620',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi transisi tab & kartu */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Garis pola halus untuk slot kosong agar tetap estetik */
+        .slot-pattern {
+            background-image: radial-gradient(#8C7A6B 0.75px, transparent 0.75px);
+            background-size: 16px 16px;
+        }
+        /* Mobile: cegah zoom otomatis iOS saat mengetik di form */
+        @media (max-width: 639px) {
+            input, select, textarea { font-size: 16px !important; }
+        }
+        html { -webkit-text-size-adjust: 100%; }
+    </style>
+</head>
+<body class="bg-cream-100 text-earth-charcoal font-sans antialiased selection:bg-earth-green selection:text-cream-100 overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- 1. NAVBAR & IDENTITAS ATAS (Logo Nikahin Project + CTA Konsultasi)    -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-earth-green/95 backdrop-blur-md border-b border-white/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
+            <!-- Logo Nikahin Project -->
+            <a href="#" class="flex items-center min-w-0 shrink focus:outline-none" aria-label="Nikahin Project — kembali ke atas">
+                <img src="assets/LOGO-NIKAHIN-WHITE.png"
+                     alt="Nikahin Project by Youth Production"
+                     onerror="this.onerror=null; this.outerHTML='<span class=\'text-white font-bold text-lg sm:text-xl tracking-wide\'>Nikahin Project <span class=\'block text-[10px] font-normal tracking-[0.25em] uppercase text-cream-200\'>by Youth Production</span></span>';"
+                     width="1030" height="194"
+                     class="h-7 sm:h-9 lg:h-10 w-auto max-w-full object-contain">
+            </a>
+
+            <!-- Navigasi & Tombol Konsultasi Atas -->
+            <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                <a href="#portofolio" class="hidden md:inline-block text-sm font-medium text-cream-200 hover:text-white transition-colors">
+                    Portofolio Kami
+                </a>
+                <a href="#konsultasi"
+                   class="inline-flex items-center gap-2 bg-cream-100 hover:bg-white text-earth-green font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-300 whitespace-nowrap">
+                    <span class="sm:hidden">Konsultasi</span>
+                    <span class="hidden sm:inline">Konsultasi dengan Kami</span>
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (Tagline & Identitas Wedding Photo & Video)           -->
+    <!-- ===================================================================== -->
+    <section class="relative bg-earth-green text-cream-100 py-16 sm:py-28 px-5 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Dekorasi Latar Halus -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-earth-sand blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-cream-100 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 animate-fade-up">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-cream-200 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-6">
+                Wedding Photo &amp; Video Documentary
+            </span>
+
+            <h1 class="text-[1.85rem] sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-6 text-balance">
+                Mengabadikan momen kebahagiaanmu yang penuh makna
+            </h1>
+
+            <p class="italic text-cream-200/90 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
+                &ldquo;Biarkan gambar yang berbicara, momen kebahagiaanmu perlu diabadikan dengan indah&rdquo;
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#portofolio"
+                   class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-cream-100 hover:bg-white text-earth-green font-bold text-sm sm:text-base shadow-lg transition-all duration-300">
+                    Lihat Portofolio
+                </a>
+                <a href="#konsultasi"
+                   class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-cream-200/40 hover:border-white text-white font-semibold text-sm sm:text-base hover:bg-white/10 transition-all duration-300">
+                    Konsultasi dengan Kami
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. KALIMAT HIASAN PEMBUKA GALERI                                      -->
+    <!-- ===================================================================== -->
+    <section class="bg-cream-200/70 border-y border-earth-sand/50 py-10 px-4 sm:px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <p class="italic text-earth-green text-base sm:text-lg font-normal leading-relaxed">
+                &ldquo;Biarkan gambar yang berbicara, momen kebahagiaanmu perlu diabadikan dengan indah&rdquo;
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. PORTOFOLIO KAMI (Galeri Aset Langsung Tanpa Google Drive / Folder) -->
+    <!-- ===================================================================== -->
+    <section id="portofolio" class="scroll-mt-16 sm:scroll-mt-20 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-cream-100">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Header Bagian Portofolio -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-[0.25em] uppercase text-earth-taupe block mb-2">
+                    Karya &amp; Dokumentasi
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-earth-green mb-4">
+                    Portofolio Kami
+                </h2>
+                <p class="text-earth-charcoal/80 text-sm sm:text-base leading-relaxed">
+                    Setiap kisah cinta memiliki warna dan kehangatannya sendiri. Klik salah satu foto di bawah ini untuk melihat dokumentasi secara penuh.
+                </p>
+            </div>
+
+            <!-- Grid Galeri Foto Langsung di Halaman (Tanpa Nama File & Tanpa Tautan Eksternal) -->
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Item galeri dirender otomatis dari daftar aset di bagian JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LIGHTBOX MODAL (Pratinjau Foto Penuh Tanpa Keluar dari Website)       -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" 
+         class="fixed inset-0 z-50 hidden bg-earth-charcoal/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 select-none"
+         onclick="closeLightbox(event)">
+        
+        <!-- Tombol Tutup -->
+        <button type="button" 
+                onclick="forceCloseLightbox()" 
+                aria-label="Tutup Pratinjau"
+                class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Tombol Sebelumnya -->
+        <button type="button" 
+                onclick="navigateLightbox(-1, event)" 
+                aria-label="Foto Sebelumnya"
+                class="absolute left-3 sm:left-6 bottom-6 sm:bottom-auto z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+
+        <!-- Container Gambar Utama -->
+        <div class="relative w-full max-w-5xl max-h-[85vh] flex flex-col items-center justify-center" onclick="event.stopPropagation()">
+            <img id="lightbox-image" 
+                 src="" 
+                 alt="Dokumentasi Nikahin Project" 
+                 class="max-h-[78vh] max-w-full w-auto h-auto object-contain rounded-xl sm:rounded-2xl shadow-2xl transition-opacity duration-300">
+            <div class="mt-3 px-4 py-1 rounded-full bg-white/10 text-cream-200 text-xs font-medium tracking-widest">
+                <span id="lightbox-counter">1 / 1</span>
+            </div>
+        </div>
+
+        <!-- Tombol Berikutnya -->
+        <button type="button" 
+                onclick="navigateLightbox(1, event)" 
+                aria-label="Foto Berikutnya"
+                class="absolute right-3 sm:right-6 bottom-6 sm:bottom-auto z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. BAGIAN KONSULTASI WHATSAPP (Bawah)                                 -->
+    <!-- ===================================================================== -->
+    <section id="konsultasi" class="scroll-mt-16 sm:scroll-mt-20 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-earth-green text-cream-100 relative overflow-hidden">
+        <!-- Aksen Dekoratif -->
+        <div class="absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Kolom Kiri: Ajakan & Info -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-cream-200 text-xs font-semibold tracking-widest uppercase">
+                        Mulai Cerita Anda
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+                        Mari Diskusikan Hari Bahagia Anda Bersama Kami
+                    </h2>
+                    <p class="text-cream-200/90 text-sm sm:text-base leading-relaxed">
+                        Setiap detail akad, resepsi pernikahan, maupun momen pertunangan Anda layak diabadikan secara autentik dan penuh rasa. Konsultasikan jadwal serta konsep dokumentasi Anda langsung melalui WhatsApp tim <strong class="text-white">Nikahin Project</strong>.
+                    </p>
+                    <p class="italic text-cream-200/80 text-sm border-l-2 border-earth-sand pl-4 text-left">
+                        &ldquo;Biarkan gambar yang berbicara, momen kebahagiaanmu perlu diabadikan dengan indah&rdquo;
+                    </p>
+                </div>
+
+                <!-- Kolom Kanan: Form Ringkas & Tombol WhatsApp -->
+                <div class="lg:col-span-6">
+                    <div class="bg-cream-100 text-earth-charcoal rounded-3xl p-6 sm:p-8 shadow-2xl border border-earth-sand/50">
+                        <h3 class="text-xl font-bold text-earth-green mb-1">Konsultasi via WhatsApp</h3>
+                        <p class="text-xs sm:text-sm text-earth-charcoal/70 mb-6">
+                            Isi detail singkat di bawah ini untuk terhubung langsung ke WhatsApp kami.
+                        </p>
+
+                        <form id="wa-consult-form" onsubmit="sendWhatsAppConsultation(event)" class="space-y-4">
+                            <div>
+                                <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-earth-green mb-1.5">
+                                    Nama Anda &amp; Pasangan
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="client-name" 
+                                    placeholder="Contoh: Raka &amp; Nadya"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-earth-sand focus:border-earth-green focus:ring-2 focus:ring-earth-green/20 outline-none text-sm transition-all"
+                                >
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="event-category" class="block text-xs font-bold uppercase tracking-wider text-earth-green mb-1.5">
+                                        Jenis Acara
+                                    </label>
+                                    <select 
+                                        id="event-category"
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-earth-sand focus:border-earth-green focus:ring-2 focus:ring-earth-green/20 outline-none text-sm transition-all">
+                                        <option value="Wedding">Wedding</option>
+                                        <option value="Akad">Akad</option>
+                                        <option value="Engagement">Engagement</option>
+                                        <option value="Wedding & Akad">Wedding &amp; Akad</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="event-date" class="block text-xs font-bold uppercase tracking-wider text-earth-green mb-1.5">
+                                        Rencana Tanggal
+                                    </label>
+                                    <input 
+                                        type="date" 
+                                        id="event-date"
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-earth-sand focus:border-earth-green focus:ring-2 focus:ring-earth-green/20 outline-none text-sm transition-all"
+                                    >
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="event-notes" class="block text-xs font-bold uppercase tracking-wider text-earth-green mb-1.5">
+                                    Lokasi Acara / Catatan Tambahan
+                                </label>
+                                <textarea 
+                                    id="event-notes" 
+                                    rows="2" 
+                                    placeholder="Contoh: Surabaya, konsep intimate wedding outdoor..."
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-earth-sand focus:border-earth-green focus:ring-2 focus:ring-earth-green/20 outline-none text-sm transition-all resize-none"
+                                ></textarea>
+                            </div>
+
+                            <button 
+                                type="submit"
+                                class="w-full inline-flex items-center justify-center gap-2.5 bg-earth-green hover:bg-earth-sage text-cream-100 font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+                                <!-- Ikon WhatsApp SVG -->
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                                </svg>
+                                <span>Konsultasi via WhatsApp Sekarang</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. FOOTER                                                             -->
+    <!-- ===================================================================== -->
+    <footer class="bg-earth-charcoal text-cream-200/80 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <img src="assets/LOGO-NIKAHIN-WHITE.png" alt="Nikahin Project by Youth Production" width="1030" height="194" loading="lazy" class="h-8 w-auto mx-auto sm:mx-0 opacity-90">
+                <p class="text-xs text-cream-200/60 mt-1">Wedding Photo &amp; Video Documentary</p>
+            </div>
+            <p class="text-xs text-cream-200/60">
+                &copy; <span id="current-year">2026</span> Nikahin Project. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 7. LOGIKA JAVASCRIPT (Galeri Aset, Lightbox & Konsultasi WhatsApp)    -->
+    <!-- ===================================================================== -->
+    <script>
+        // Set tahun berjalan di footer jika elemen tersedia
+        const currentYearEl = document.getElementById('current-year');
+        if (currentYearEl) {
+            currentYearEl.textContent = new Date().getFullYear();
+        }
+
+        // =====================================================================
+        // DAFTAR ASET FOTO PORTOFOLIO (Lokal / Aset Website - Tanpa Google Drive)
+        // Menggunakan foto portofolio asli yang telah Anda unggah.
+        // =====================================================================
+        const PORTFOLIO_ASSETS = [
+            'assets/portofolio-1.jpg',
+            'assets/portofolio-2.jpg',
+            'assets/portofolio-3.jpg',
+            'assets/portofolio-4.jpg',
+            'assets/portofolio-5.jpg',
+            'assets/portofolio-6.jpg',
+            'assets/portofolio-7.jpg',
+            'assets/portofolio-8.jpg',
+            'assets/portofolio-9.jpg',
+            'assets/portofolio-10.jpg',
+            'assets/portofolio-11.jpg',
+            'assets/portofolio-12.jpg',
+            'assets/portofolio-13.jpg',
+            'assets/portofolio-14.jpg',
+            'assets/portofolio-15.jpg',
+            'assets/portofolio-16.jpg',
+            'assets/portofolio-17.jpg'
+        ];
+
+        let currentLightboxIndex = 0;
+
+        // Render seluruh foto ke grid halaman tanpa menampilkan nama file
+        function renderPortfolioGallery() {
+            const grid = document.getElementById('portfolio-grid');
+            if (!grid) return;
+
+            grid.innerHTML = PORTFOLIO_ASSETS.map((src, index) => `
+                <button type="button"
+                        onclick="openLightbox(${index})"
+                        aria-label="Lihat foto dokumentasi ${index + 1}"
+                        class="group relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-cream-200 border border-earth-sand/70 shadow-sm hover:shadow-xl transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-earth-green cursor-pointer">
+                    <img src="${encodeURI(src)}"
+                         alt="Dokumentasi Nikahin Project"
+                         loading="lazy"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x1000/EFECE6/2E4034?text=Nikahin+Project';"
+                         class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    
+                    <!-- Overlay halus saat hover tanpa nama file -->
+                    <div class="absolute inset-0 bg-earth-green/0 group-hover:bg-earth-green/25 transition-colors duration-300 flex items-center justify-center">
+                        <span class="opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 w-11 h-11 rounded-full bg-cream-100/95 text-earth-green flex items-center justify-center shadow-md">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15zM10.5 7.5v6m-3-3h6"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // Buka pratinjau foto di dalam halaman (Lightbox)
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Perbarui gambar & nomor urut di Lightbox
+        function updateLightboxContent() {
+            const img = document.getElementById('lightbox-image');
+            const counter = document.getElementById('lightbox-counter');
+            const src = PORTFOLIO_ASSETS[currentLightboxIndex];
+
+            img.onerror = function () {
+                this.onerror = null;
+                this.src = 'https://placehold.co/1200x900/EFECE6/2E4034?text=Nikahin+Project';
+            };
+            img.src = encodeURI(src);
+            counter.textContent = `${currentLightboxIndex + 1} / ${PORTFOLIO_ASSETS.length}`;
+        }
+
+        // Navigasi foto berikutnya / sebelumnya di Lightbox
+        function navigateLightbox(step, event) {
+            if (event) event.stopPropagation();
+            const total = PORTFOLIO_ASSETS.length;
+            currentLightboxIndex = (currentLightboxIndex + step + total) % total;
+            updateLightboxContent();
+        }
+
+        // Tutup Lightbox saat mengklik latar belakang gelap
+        function closeLightbox(event) {
+            if (event.target.id === 'lightbox-modal') {
+                forceCloseLightbox();
+            }
+        }
+
+        function forceCloseLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Dukungan tombol keyboard (Escape, Panah Kiri/Kanan) untuk Lightbox
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') forceCloseLightbox();
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        });
+
+        // Jalankan render galeri saat halaman siap
+        renderPortfolioGallery();
+
+        // Nomor WhatsApp tujuan Nikahin Project
+        const WHATSAPP_NUMBER = '6289635708908';
+
+        // Fungsi mengirim pesan konsultasi terstruktur ke WhatsApp
+        function sendWhatsAppConsultation(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('client-name').value.trim();
+            const category = document.getElementById('event-category').value;
+            const date = document.getElementById('event-date').value;
+            const notes = document.getElementById('event-notes').value.trim();
+
+            let messageLines = [
+                `Halo *Nikahin Project*! 👋`,
+                `Saya ingin berkonsultasi mengenai layanan *Wedding Photo & Video Documentary*.`,
+                ``,
+                `• *Nama:* ${name || '-'}`,
+                `• *Kategori Acara:* ${category}`,
+                `• *Rencana Tanggal:* ${date || 'Belum ditentukan'}`
+            ];
+
+            if (notes) {
+                messageLines.push(`• *Lokasi / Catatan:* ${notes}`);
+            }
+
+            messageLines.push(``, `Terima kasih!`);
+
+            const encodedText = encodeURIComponent(messageLines.join('\n'));
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b11a069a2836fd5e7d80a49" data-netlify-site-id="6f3572be-5d40-4510-a726-1ebebf2a9c56" data-agent-runner-id="6b119fed375c3b3343991283"></script>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="6f3572be-5d40-4510-a726-1ebebf2a9c56" data-app-host="app.netlify.com" data-account-tier="free"></script>
